@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Interfaz de usuario
@@ -34,6 +36,9 @@ import androidx.compose.runtime.collectAsState
 fun IU(miViewModel: MyViewModel) {
     // para que sea mas facil la etiqueta del log
     // val TAG_LOG = "miDebug"
+
+    val contador by miViewModel._contador.collectAsState(initial = 0)
+
 
     // botones en horizontal
     Column(
@@ -56,6 +61,10 @@ fun IU(miViewModel: MyViewModel) {
                 // creo un boton amarillo
                 Boton(miViewModel, Colores.CLASE_AMARILLO)
             }
+            Text(
+                text = "Contador: $contador",
+                style = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            )
         }
         // creao boton Start
         Boton_Start(miViewModel, Colores.CLASE_START)
@@ -82,6 +91,8 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
+            miViewModel.cuentaContador()
+            Log.d(TAG_LOG,"Contador tras pulsar: ${miViewModel._contador.value}")
                   },
         modifier = Modifier
             .size((80).dp, (40).dp)
@@ -128,6 +139,8 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoActual.value.name}")
             miViewModel.crearRandom()
+            miViewModel.cuentaContador()
+            Log.d(TAG_LOG,"Contador tras pulsar: ${miViewModel._contador.value}")
         },
         modifier = Modifier
             .size((100).dp, (40).dp)

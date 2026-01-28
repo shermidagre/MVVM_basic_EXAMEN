@@ -3,6 +3,7 @@ package com.dam.mvvm_basic
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -12,6 +13,8 @@ class MyViewModel(): ViewModel() {
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
 
+    var cuentaCont: Job? = null
+
     // estados del juego
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
@@ -20,6 +23,9 @@ class MyViewModel(): ViewModel() {
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
+
+    // como el contador no va a tener valor inicial, lo creamos aqui
+    var _contador = MutableStateFlow(0)
 
     // inicializamos variables cuando instanciamos
     init {
@@ -89,5 +95,26 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
         }
+    }
+
+    /**
+     * Función que inicia la cuenta del contador
+     */
+    fun cuentaContador(){
+        cancelarCuentaContador()
+        cuentaCont = viewModelScope.launch {
+            // le meti el limite de 1000 para que no sea infinito pero da de sobra incluso para una partida larga
+            while (_contador.value<1000){
+                delay(1000)
+                _contador.value++
+            }
+        }
+    }
+
+    /**
+     * Función que ocurre cuando se tiene que terminar la cuenta del contador
+     */
+    fun cancelarCuentaContador(){
+        cuentaCont?.cancel()
     }
 }
