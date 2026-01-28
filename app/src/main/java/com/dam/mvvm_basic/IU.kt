@@ -59,7 +59,17 @@ fun IU(miViewModel: MyViewModel) {
         }
         // creao boton Start
         Boton_Start(miViewModel, Colores.CLASE_START)
+
+        mostrarEstado(miViewModel)
     }
+}
+
+@Composable
+fun mostrarEstado(miViewModel: MyViewModel) {
+
+    var _estadosColores = miViewModel.estadosColores.collectAsState().value
+
+    Text(text = "Estado actual: ${_estadosColores}")
 }
 
 @Composable
@@ -70,6 +80,8 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
 
     // variable para el estado del boton
     var _activo = miViewModel.estadoActual.collectAsState().value.boton_activo
+    
+    val _colores = miViewModel.estadosColores.collectAsState().value
 
 
     // separador entre botones
@@ -82,6 +94,14 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
+            miViewModel.estadosColores.value = when (enum_color) {
+                Colores.CLASE_ROJO -> EstadosColores.ROJO
+                Colores.CLASE_VERDE -> EstadosColores.VERDE
+                Colores.CLASE_AZUL -> EstadosColores.AZUL
+                Colores.CLASE_AMARILLO -> EstadosColores.AMARILLO
+                else -> _colores
+            }
+            Log.d(TAG_LOG, "Color pulsado: ${enum_color.txt} - Estado: ${miViewModel.estadosColores.value.name}")
                   },
         modifier = Modifier
             .size((80).dp, (40).dp)

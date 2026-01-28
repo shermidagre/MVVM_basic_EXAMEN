@@ -37,6 +37,14 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
     ADIVINANDO(start_activo = false, boton_activo = true)
 }
 
+enum class EstadosColores(val txt: String) {
+    ROJO(txt = "rojo"),
+    VERDE(txt = "verde"),
+    AZUL(txt = "azul"),
+    AMARILLO(txt = "amarillo"),
+    START(txt = "start")
+}
+
 /**
  * Estados auxiliares para corutinas en el ViewModel
  * @param txt: String nombre del estado

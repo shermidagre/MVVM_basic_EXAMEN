@@ -17,9 +17,13 @@ class MyViewModel(): ViewModel() {
     // patron de diseño observer
     val estadoActual = MutableStateFlow(Estados.INICIO)
 
+    val estadosColores = MutableStateFlow(EstadosColores.START)
+
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
+
+    val _estadosColores = MutableStateFlow(EstadosColores.START)
 
     // inicializamos variables cuando instanciamos
     init {
@@ -33,6 +37,8 @@ class MyViewModel(): ViewModel() {
     fun crearRandom() {
         // cambiamos estado, por lo tanto la IU se actualiza
         estadoActual.value = Estados.GENERANDO
+        _estadosColores.value = EstadosColores.START
+        Log.d(TAG_LOG,"Ej Estado boton ${_estadosColores.value}")
         _numbers.value = (0..3).random()
         Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoActual.value}")
         actualizarNumero(_numbers.value)
