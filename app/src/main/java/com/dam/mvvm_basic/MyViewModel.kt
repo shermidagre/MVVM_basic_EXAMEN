@@ -100,8 +100,10 @@ class MyViewModel(): ViewModel() {
     /**
      * Función que inicia la cuenta del contador
      */
-    fun cuentaContador(){
+     fun cuentaContador(){
         cancelarCuentaContador()
+        resetearcuentaContador()
+        Log.d(TAG_LOG,"Contador: ${_contador.value}")
         cuentaCont = viewModelScope.launch {
             // le meti el limite de 1000 para que no sea infinito pero da de sobra incluso para una partida larga
             while (_contador.value<1000){
@@ -117,4 +119,12 @@ class MyViewModel(): ViewModel() {
     fun cancelarCuentaContador(){
         cuentaCont?.cancel()
     }
+
+    /**
+     * Función que resetea el contador
+     */
+    fun resetearcuentaContador(){
+        _contador.value = 0
+    }
+
 }
